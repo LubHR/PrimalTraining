@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
+import ReserveButton from "@/components/ReserveButton";
 import {
   Target,
   Eye,
@@ -434,12 +435,12 @@ export default function AboutPage() {
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
         >
-          <Link
+          <ReserveButton
             href="/book"
-            className="inline-block rounded-md bg-white px-8 py-4 font-heading text-xs sm:text-sm font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all"
+            className="inline-block rounded-md bg-white px-8 py-4 font-heading text-xs sm:text-sm font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all cursor-pointer"
           >
             JOIN MEMBERSHIP
-          </Link>
+          </ReserveButton>
         </motion.div>
       </section>
 
@@ -531,12 +532,12 @@ export default function AboutPage() {
 
                 {/* Booking Button */}
                 <div className="mt-6 flex gap-3">
-                  <Link
+                  <ReserveButton
                     href={`/book?trainer=${encodeURIComponent(selectedTrainer.name)}`}
-                    className="flex-1 py-3 text-center bg-brand-blue text-black font-heading text-xs font-black tracking-widest brutalist-border border-black rounded hover:bg-brand-hover hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-[2px] hover:-translate-y-[2px] transition-all"
+                    className="flex-1 py-3 text-center bg-brand-blue text-black font-heading text-xs font-black tracking-widest brutalist-border border-black rounded hover:bg-brand-hover hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:-translate-x-[2px] hover:-translate-y-[2px] transition-all cursor-pointer"
                   >
                     BOOK SESSION
-                  </Link>
+                  </ReserveButton>
                 </div>
               </div>
             </motion.div>

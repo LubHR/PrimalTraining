@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
+import ReserveButton from "./ReserveButton";
 
 export default function CTA() {
   return (
@@ -35,12 +35,12 @@ export default function CTA() {
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.2 }}
       >
-        <Link
+        <ReserveButton
           href="/book"
-          className="inline-block rounded-md bg-white px-8 py-4 font-heading text-xs sm:text-sm font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all"
+          className="inline-block rounded-md bg-white px-8 py-4 font-heading text-xs sm:text-sm font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all cursor-pointer"
         >
           RESERVE YOUR SPOT
-        </Link>
+        </ReserveButton>
       </motion.div>
     </section>
   );

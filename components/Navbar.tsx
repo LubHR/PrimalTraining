@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import ReserveButton from "./ReserveButton";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -77,12 +78,12 @@ export default function Navbar() {
 
         {/* Reserve Spot Button (Desktop) */}
         <div className="hidden md:block">
-          <Link
+          <ReserveButton
             href="/book"
-            className="inline-block rounded-md bg-brand-blue px-6 py-2.5 font-heading text-xs font-bold tracking-widest text-black brutalist-border hover:bg-brand-hover transition-colors"
+            className="inline-block rounded-md bg-brand-blue px-6 py-2.5 font-heading text-xs font-bold tracking-widest text-black brutalist-border hover:bg-brand-hover transition-colors cursor-pointer"
           >
             RESERVE YOUR SPOT
-          </Link>
+          </ReserveButton>
         </div>
 
         {/* Mobile Menu Button */}
@@ -116,13 +117,13 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
-              <Link
+              <ReserveButton
                 href="/book"
                 onClick={() => setIsOpen(false)}
-                className="mt-2 block w-full rounded-md bg-brand-blue py-3 text-center font-heading text-sm font-bold tracking-widest text-black brutalist-border hover:bg-brand-hover transition-colors"
+                className="mt-2 block w-full rounded-md bg-brand-blue py-3 text-center font-heading text-sm font-bold tracking-widest text-black brutalist-border hover:bg-brand-hover transition-colors cursor-pointer"
               >
                 RESERVE YOUR SPOT
-              </Link>
+              </ReserveButton>
             </div>
           </motion.div>
         )}

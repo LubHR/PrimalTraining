@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Clock, BarChart3, CalendarDays, Sparkles, Dumbbell } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import ReserveButton from "@/components/ReserveButton";
 import { gymClasses, type GymClass } from "@/data/classes";
 
 /* ── Filter categories ────────────────────────────────────────── */
@@ -94,12 +95,12 @@ export default function ClassesPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <Link
+            <ReserveButton
               href="/book"
-              className="inline-block rounded-md bg-brand-blue px-8 py-3.5 font-heading text-xs font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all"
+              className="inline-block rounded-md bg-brand-blue px-8 py-3.5 font-heading text-xs font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all cursor-pointer"
             >
               JOIN A CLASS
-            </Link>
+            </ReserveButton>
           </motion.div>
         </div>
       </section>
@@ -188,12 +189,12 @@ export default function ClassesPage() {
                   </div>
 
                   {/* CTA */}
-                  <Link
+                  <ReserveButton
                     href="/book"
-                    className="w-full py-2.5 bg-brand-blue text-center font-heading text-xs font-extrabold tracking-widest text-black brutalist-border border-black rounded hover:bg-brand-hover transition-colors"
+                    className="w-full py-2.5 bg-brand-blue text-center font-heading text-xs font-extrabold tracking-widest text-black brutalist-border border-black rounded hover:bg-brand-hover transition-colors cursor-pointer"
                   >
                     BOOK NOW
-                  </Link>
+                  </ReserveButton>
                 </div>
               </motion.div>
             ))}
@@ -248,12 +249,12 @@ export default function ClassesPage() {
                 ${featured.price}/session
               </span>
             </div>
-            <Link
+            <ReserveButton
               href="/book"
-              className="inline-block w-fit rounded-md bg-brand-blue px-8 py-3.5 font-heading text-xs font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all"
+              className="inline-block w-fit rounded-md bg-brand-blue px-8 py-3.5 font-heading text-xs font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all cursor-pointer"
             >
               RESERVE SPOT
-            </Link>
+            </ReserveButton>
           </div>
         </div>
       </section>
@@ -318,12 +319,12 @@ export default function ClassesPage() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <Link
+          <ReserveButton
             href="/book"
-            className="inline-block rounded-md bg-white px-8 py-4 font-heading text-xs sm:text-sm font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all"
+            className="inline-block rounded-md bg-white px-8 py-4 font-heading text-xs sm:text-sm font-bold tracking-widest text-black brutalist-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all cursor-pointer"
           >
             JOIN MEMBERSHIP
-          </Link>
+          </ReserveButton>
         </motion.div>
       </section>
 

@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Calendar, Clock, User, Phone, Mail, Sparkles, Loader2 } from "lucide-react";
+import { Check, Calendar, Clock, User, Phone, Mail, Sparkles, Loader2, ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 
 interface FormErrors {
@@ -161,9 +161,42 @@ function BookingForm() {
     <div className="min-h-screen bg-white text-black font-sans pb-16">
       <Navbar />
 
-      {/* Main Container */}
-      <div className="max-w-full px-6 md:px-12 mt-8 md:mt-12">
-        <div className="mb-8 md:mb-12">
+      {/* 3D Unfolding Container */}
+      <motion.div
+        initial={{ opacity: 0, rotateX: -6, scaleY: 0.96, y: 24 }}
+        animate={{ opacity: 1, rotateX: 0, scaleY: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformOrigin: "top center" }}
+        className="max-w-full px-6 md:px-12 mt-6 md:mt-10"
+      >
+        {/* Top Dossier Bar with Return Button */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 md:mb-8 pb-4 brutalist-border-b border-black">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-white font-heading text-xs font-black tracking-wider text-black brutalist-border shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] transition-all"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            RETURN TO HOME
+          </Link>
+
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:inline-block font-heading text-[11px] font-black tracking-widest text-zinc-500 uppercase">
+              DOSSIER // PRIMAL TRAINING SPOT
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-blue rounded font-heading text-xs font-black tracking-wider text-black brutalist-border">
+              <Sparkles className="w-3.5 h-3.5 text-black animate-spin" />
+              SPOT UNLOCKED
+            </span>
+          </div>
+        </div>
+
+        {/* Header Title Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="mb-8 md:mb-12"
+        >
           <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-brand-bg rounded-md font-heading text-xs font-black tracking-wider text-black brutalist-border mb-4">
             <Sparkles className="w-3.5 h-3.5 text-brand-blue" />
             RESERVE YOUR CLASS
@@ -174,13 +207,18 @@ function BookingForm() {
           <p className="font-sans text-base sm:text-lg text-zinc-600 max-w-2xl mt-2">
             Secure your slot with top-tier coaches and equipment. Customize your experience below.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-8 lg:gap-12 items-start">
           {/* Booking Form (Left) */}
           <form onSubmit={handleBookingSubmit} className="space-y-8">
             {/* Step 1: Contact details */}
-            <div className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.15 }}
+              className="space-y-4"
+            >
               <h2 className="font-heading text-xl font-black tracking-tight uppercase flex items-center gap-2 pb-2 brutalist-border-b border-black">
                 <span>01.</span> Contact Information
               </h2>
@@ -254,10 +292,15 @@ function BookingForm() {
                   {errors.phone && <p className="text-red-500 text-xs font-bold mt-1">{errors.phone}</p>}
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Step 2: Training Type */}
-            <div className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.25 }}
+              className="space-y-4"
+            >
               <h2 className="font-heading text-xl font-black tracking-tight uppercase flex items-center gap-2 pb-2 brutalist-border-b border-black">
                 <span>02.</span> Select Training Program
               </h2>
@@ -287,10 +330,15 @@ function BookingForm() {
                   </button>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
             {/* Step 3: Trainer & Dates */}
-            <div className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.35 }}
+              className="space-y-4"
+            >
               <h2 className="font-heading text-xl font-black tracking-tight uppercase flex items-center gap-2 pb-2 brutalist-border-b border-black">
                 <span>03.</span> Schedule & Coaching
               </h2>
@@ -461,10 +509,15 @@ function BookingForm() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Step 4: Time Slot */}
-            <div className="space-y-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.45 }}
+              className="space-y-4"
+            >
               <h3 className="block text-xs font-bold uppercase tracking-wider mb-2">
                 Available Time Slots
               </h3>
@@ -484,11 +537,23 @@ function BookingForm() {
                   </button>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </form>
 
           {/* Live Summary Card (Right) */}
-          <div className="bg-brand-bg p-8 rounded-md brutalist-border border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] lg:sticky lg:top-24">
+          <motion.div
+            initial={{ opacity: 0, x: 30, rotateY: 6 }}
+            animate={{ opacity: 1, x: 0, rotateY: 0 }}
+            transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: "top right" }}
+            className="bg-brand-bg p-8 rounded-md brutalist-border border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] lg:sticky lg:top-24 relative overflow-hidden"
+          >
+            {/* Perforated ticket top badge */}
+            <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-dashed border-black/30 font-heading text-[10px] font-black tracking-widest text-zinc-600 uppercase">
+              <span>PRIMAL PASS #001</span>
+              <span className="text-black bg-white px-2 py-0.5 rounded brutalist-border">OFFICIAL</span>
+            </div>
+
             <h3 className="font-heading text-xl font-black tracking-tight text-black mb-6 uppercase pb-2 border-b border-black">
               BOOKING SUMMARY
             </h3>
@@ -528,7 +593,7 @@ function BookingForm() {
             <button
               onClick={handleBookingSubmit}
               disabled={isSubmitting}
-              className="w-full py-4 bg-brand-blue text-black font-heading text-sm font-extrabold tracking-widest brutalist-border border-black rounded-md shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] disabled:opacity-75 disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-2"
+              className="w-full py-4 bg-brand-blue text-black font-heading text-sm font-extrabold tracking-widest brutalist-border border-black rounded-md shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] disabled:opacity-75 disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -539,9 +604,9 @@ function BookingForm() {
                 "CONFIRM BOOKING"
               )}
             </button>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Confirmation Success Modal */}
       <AnimatePresence>
